@@ -40,7 +40,7 @@ class DoccoTwoLlandoughResearchTests(unittest.TestCase):
 
     def test_roman_villa_and_monastic_cemetery_are_not_conflated(self):
         self.assertIn("separate Roman villa excavation south of the church", self.html)
-        self.assertIn("cemetery north of St Dochdwy's Church", self.html)
+        self.assertIn("excavation immediately north of St Dochdwy's Church", self.html)
 
 
 if __name__ == "__main__":
