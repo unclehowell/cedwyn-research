@@ -1,0 +1,28 @@
+name: Research content checks
+
+on:
+  pull_request:
+    paths:
+      - "archaeology/**"
+      - "tests/**"
+      - ".github/workflows/research-content-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "archaeology/**"
+      - "tests/**"
+      - ".github/workflows/research-content-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  docco-two-llandough:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check source citations and editorial distinctions
+        run: python -m unittest discover -s tests
